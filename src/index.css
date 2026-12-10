@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --mirax-bg: #0a0a0f;
+    --mirax-surface: #12121a;
+    --mirax-card: #1a1a26;
+    --mirax-border: #2a2a3d;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a3d transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2a2a3d;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5d;
+  }
+
+  html, body, #root {
+    height: 100%;
+    background: #0a0a0f;
+  }
+
+  /* Override Leaflet pour le thème sombre */
+  .leaflet-container {
+    background: #1a1a26 !important;
+  }
+
+  .leaflet-tile-pane {
+    filter: brightness(0.85) contrast(1.1) saturate(0.9);
+  }
+
+  .leaflet-control-zoom {
+    border: 1px solid #2a2a3d !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+  }
+
+  .leaflet-control-zoom a {
+    background: #1a1a26 !important;
+    color: #fff !important;
+    border-color: #2a2a3d !important;
+  }
+
+  .leaflet-control-zoom a:hover {
+    background: #22223a !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    background: #1a1a26 !important;
+    border: 1px solid #2a2a3d !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
+  }
+
+  .leaflet-popup-tip {
+    background: #1a1a26 !important;
+  }
+
+  .leaflet-popup-content {
+    color: #fff !important;
+    margin: 12px !important;
+  }
+
+  .leaflet-control-attribution {
+    background: rgba(10,10,15,0.7) !important;
+    color: #666 !important;
+    font-size: 10px !important;
+  }
+
+  .leaflet-control-attribution a {
+    color: #888 !important;
+  }
+}
+
+@layer components {
+  /* Sidebar navigation */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-mirax-hover transition-all duration-150 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply bg-accent-blue/10 text-accent-blue border border-accent-blue/20;
+  }
+
+  /* Carte de joueur */
+  .player-card {
+    @apply flex items-center gap-3 p-3 rounded-lg bg-mirax-surface border border-mirax-border hover:border-gray-600 transition-all duration-150;
+  }
+
+  /* Pulse GPS */
+  .gps-pulse {
+    @apply relative;
+  }
+
+  .gps-pulse::before {
+    @apply absolute inset-0 rounded-full animate-ping-slow opacity-30;
+    content: '';
+    background: inherit;
+  }
+
+  /* Bouton d'urgence */
+  .emergency-btn {
+    @apply w-full h-16 rounded-2xl bg-red-700 hover:bg-red-600 active:bg-red-800 text-white font-bold text-lg uppercase tracking-widest transition-all duration-150 active:scale-95;
+    box-shadow: 0 0 20px rgba(220,38,38,0.4);
+  }
+
+  .emergency-btn:active {
+    box-shadow: 0 0 30px rgba(220,38,38,0.6);
+  }
+}
+
+/* Animation radar pour le maître du jeu */
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: radar-sweep 3s linear infinite;
+  transform-origin: center;
+}
+
+/* Countdown timer */
+@keyframes countdown-tick {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.countdown-critical {
+  animation: countdown-tick 1s ease-in-out infinite;
+  color: #ef4444;
+}
